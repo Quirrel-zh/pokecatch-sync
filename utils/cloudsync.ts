@@ -282,6 +282,14 @@ export async function syncCloudSave(opts: CloudSyncOptions): Promise<CloudSyncRe
     "apikey": apiKey,
     "Authorization": `Bearer ${opts.accessToken}`,
     "content-profile": "public",
+    "accept": "*/*",
+    "accept-language": "zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6",
+    "cache-control": "no-cache",
+    "pragma": "no-cache",
+    "origin": "https://pokecatch-online.app",
+    "referer": "https://pokecatch-online.app/",
+    "priority": "u=1, i",
+    "x-client-info": "supabase-js-web/2.45.4, why=check;pm=on;pk=7.6",
   };
   if (opts.includeOriginHeaders) {
     headers.origin = "https://pokecatch-online.app";
