@@ -9,9 +9,10 @@
   "scripts": {
     "start": "tsx sync.ts",
     "sync": "tsx sync.ts",
+    "build:userscript": "tsx scripts/build-userscript.ts",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
-    "check": "pnpm run typecheck && pnpm test"
+    "check": "pnpm run typecheck && pnpm test && pnpm run build:userscript"
   },
   "keywords": [],
   "author": "",
@@ -26,6 +27,7 @@
   "packageManager": "pnpm@12.26.0",
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "esbuild": "0.28.2",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }

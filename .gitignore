@@ -1,5 +1,8 @@
 node_modules
 save.json
+parts.json
+cloud-user.json
+storage.json
 .env
 .env.*
 !.env.example
