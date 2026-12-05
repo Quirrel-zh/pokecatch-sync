@@ -1,1 +1,8 @@
 node_modules
+save.json
+.env
+.env.*
+!.env.example
+dist
+*.tsbuildinfo
+.DS_Store

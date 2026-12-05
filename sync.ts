@@ -1,18 +1,30 @@
 // sync.ts
-import fs from "fs";
+import fs from "node:fs";
 import { wire } from "./utils/savewire.js";
 
 // ============ 配置区 ============
-const SUPABASE_URL = "https://qglircqqrtgdvxawisoz.supabase.co";
-const API_KEY = "sb_publishable_BCiE_porcfjQJ-a7-H5tIA_uj_MriW8";
-// 从浏览器 localStorage 的 sb-xxx-auth-token 里取 access_token
-const ACCESS_TOKEN = "你的JWT_TOKEN";
+const SUPABASE_URL = process.env.SUPABASE_URL ?? "https://qglircqqrtgdvxawisoz.supabase.co";
+const API_KEY = process.env.API_KEY ?? "sb_publishable_BCiE_porcfjQJ-a7-H5tIA_uj_MriW8";
+// 从浏览器 localStorage 的 sb-xxx-auth-token 里取 access_token（推荐通过环境变量 ACCESS_TOKEN 传入）
+const ACCESS_TOKEN = process.env.ACCESS_TOKEN ?? "你的JWT_TOKEN";
 
-const SAVE_FILE = "./save.json";          // 完整存档文件
-const MONEY_DELTA = 10000;                // 要加的金钱
+const SAVE_FILE = process.env.SAVE_FILE ?? "./save.json";          // 完整存档文件
+const MONEY_DELTA = process.env.MONEY_DELTA !== undefined
+  ? Number(process.env.MONEY_DELTA)
+  : 10000;                                                         // 要加的金钱
 // ================================
 
 async function main() {
+  if (!ACCESS_TOKEN || ACCESS_TOKEN === "你的JWT_TOKEN") {
+    throw new Error("请先配置有效的 ACCESS_TOKEN（可通过环境变量 ACCESS_TOKEN=... 或修改 sync.ts）");
+  }
+  if (!Number.isFinite(MONEY_DELTA)) {
+    throw new Error(`MONEY_DELTA 必须是有效数字，当前值: ${process.env.MONEY_DELTA}`);
+  }
+  if (!fs.existsSync(SAVE_FILE)) {
+    throw new Error(`未找到存档文件: ${SAVE_FILE}（请将完整存档保存为 save.json 或通过 SAVE_FILE 指定路径）`);
+  }
+
   const save = JSON.parse(fs.readFileSync(SAVE_FILE, "utf-8"));
 
   // 1. 修改金钱
@@ -61,9 +73,24 @@ async function main() {
     body: JSON.stringify(body),
   });
 
-  const json = await res.json();
+  const text = await res.text();
+  let responseBody: unknown = text;
+  if (text) {
+    try {
+      responseBody = JSON.parse(text);
+    } catch {
+      // 保持原始文本输出
+    }
+  }
+
   console.log("Status:", res.status);
-  console.log("Response:", JSON.stringify(json, null, 2));
+  console.log("Response:", typeof responseBody === "string" ? responseBody : JSON.stringify(responseBody, null, 2));
+  if (!res.ok) {
+    process.exitCode = 1;
+  }
 }
 
-main().catch(console.error);
+main().catch((err) => {
+  console.error(err instanceof Error ? err.message : err);
+  process.exitCode = 1;
+});

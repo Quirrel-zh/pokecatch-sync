@@ -104,23 +104,28 @@ function slim(data: AnyObj): AnyObj {
   let result = data;
   const seen = new Set<AnyObj>();
   for (const path of SLIM_PATHS) {
+    const leaf = path[path.length - 1];
+    if (leaf === undefined) continue;
     let cur: any = result;
     let ok = true;
     for (let i = 0; i < path.length - 1; i++) {
-      if (!isPlainObj(cur[path[i]])) { ok = false; break; }
-      cur = cur[path[i]];
+      const seg = path[i];
+      if (seg === undefined || !isPlainObj(cur[seg])) { ok = false; break; }
+      cur = cur[seg];
     }
-    if (!ok || !(path[path.length - 1] in cur)) continue;
+    if (!ok || !(leaf in cur)) continue;
     if (!seen.has(result)) { result = { ...result }; seen.add(result); }
     let parent = result;
     for (let i = 0; i < path.length - 1; i++) {
-      if (!seen.has(parent[path[i]])) {
-        parent[path[i]] = { ...parent[path[i]] };
-        seen.add(parent[path[i]]);
+      const seg = path[i];
+      if (seg === undefined) break;
+      if (!seen.has(parent[seg])) {
+        parent[seg] = { ...parent[seg] };
+        seen.add(parent[seg]);
       }
-      parent = parent[path[i]];
+      parent = parent[seg];
     }
-    delete parent[path[path.length - 1]];
+    delete parent[leaf];
   }
   return result;
 }
@@ -176,18 +181,18 @@ export function wire(save: AnyObj, opts: { slim?: boolean; try?: boolean; compac
   const slimmed = opts.slim ? slim(save) : save;
   if (!opts.try) return { data: slimmed, w: "" };
 
-  let packed: AnyObj;
+  let packed: AnyObj | undefined;
   let ok = false;
   try {
     const clone = JSON.parse(JSON.stringify(slimmed));
     packed = pack(clone, opts.seed);
     // 简化校验：只要 pack 成功且结构合理就认为可用
-    ok = packed !== clone && packed.fmt === 2 && packed.mz;
+    ok = packed !== clone && packed.fmt === 2 && Boolean(packed.mz);
   } catch {
     ok = false;
   }
 
-  if (ok) {
+  if (ok && packed) {
     return opts.compact ? { data: packed, w: "c" } : { data: slimmed, w: "f" };
   }
   return { data: slimmed, w: "x" };
