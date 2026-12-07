@@ -10,11 +10,12 @@
 
 - `utils/savewire.ts`：与游戏端 `a.SaveWire` 1:1 对齐的压缩/解包与增量分片实现（`FMT = 2`、`CHUNK = 64`、`wire`、`slim`、`pack`、`unpack`、`same`、`parts`、`hashPart`、`prints`、`delta`、`merge`、`savePrint`）。
 - `utils/cloudsync.ts`：跨 Node 与浏览器共享的 `cloud_sync_p` 增量同步引擎（delta 请求构造、`full: true` 自动全量降级、冲突检测、回写 `pokecatch-cloud-parts` / `pokecatch-cloud-user` 状态计算）。
+- `utils/gamedata.ts` / `utils/pokedex-data.ts`：跨端共享的 82 种道具目录（含中文名、说明、官方图标路径）、649 种全图鉴数据、战力公式与存档修改工具（`createMon`、`addMonToSave`、`updateMonInSave`、`batchSetMonLevels`、`addItemToSave`）。
 - `sync.ts`：Node 端入口脚本。支持读取单文件快照 `storage.json` 或分离的 `save.json` + `parts.json` + `cloud-user.json`，支持 `DRY_RUN=1` 预览与本地自动回写。
-- `userscript/src/index.ts`：油猴脚本源码（自动读取 `localStorage` 中的存档、分片状态与登录 Token，内置 `Storage.prototype.setItem` 写保护防止页面 `beforeunload` 内存旧存档覆盖，并支持导出 `storage.json` 与 Console API `window.__pokecatchSync`）。
+- `userscript/src/index.ts`：油猴脚本源码（4 标签页可视化面板：金钱与可展开道具列表、649 宝可梦图鉴获取与属性定制、仓库宝可梦等级/异色/等阶/口味编辑与批量满级、导出 `storage.json`；内置 `Storage.prototype.setItem` 写保护与 Console API `window.__pokecatchSync`）。
 - `userscript/pokecatch-sync.user.js`：通过 `esbuild` 打包生成的单文件油猴脚本（可直接安装到 Tampermonkey）。
 - `scripts/build-userscript.ts`：使用 `esbuild` 将 `userscript/src/index.ts` 打包为 `userscript/pokecatch-sync.user.js`。
-- `tests/savewire.test.ts` / `tests/cloudsync.test.ts`：基于 `node:test` 的协议与同步单元测试。
+- `tests/savewire.test.ts` / `tests/cloudsync.test.ts` / `tests/gamedata.test.ts`：基于 `node:test` 的协议、同步与存档修改单元测试。
 - `package.json` / `pnpm-lock.yaml` / `pnpm-workspace.yaml`：依赖、脚本与 `esbuild` 构建白名单配置。
 - `tsconfig.json`：严格模式 TypeScript 类型检查配置（`module: "nodenext"`、`lib: ["esnext", "DOM"]`、`noEmit: true`、`types: ["node"]`）。
 - `.agents/environment.json`：云端开发环境自动安装配置。

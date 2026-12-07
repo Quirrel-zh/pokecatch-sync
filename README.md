@@ -13,12 +13,11 @@ Pokecatch 存档裁剪、压缩打包（`fmt: 2`）与 `cloud_sync_p` 增量（`
 
 1. 在浏览器安装 Tampermonkey 插件。
 2. 新建脚本，将仓库中的 [userscript/pokecatch-sync.user.js](./userscript/pokecatch-sync.user.js) 全文粘贴保存（若修改了源码，先运行 `pnpm build:userscript` 重新生成）。
-3. 打开 `https://pokecatch-online.app/` 并登录云存档，点击右下角 **⚡ Delta Sync** 按钮：
-   - 自动读取 `localStorage` 中的 `gachamon-save-v1`、`pokecatch-cloud-parts`、`pokecatch-cloud-user` 和登录 `access_token`。
-   - 支持**预览 Delta**（查看将发送的变更分片与字节数）、**修改金钱 / 道具并增量同步**（服务端返回 `full: true` 时自动降级全量重传）。
-   - 同步成功后自动写回三个 `localStorage` 键，并锁定写入防止页面 `beforeunload` 用旧内存存档覆盖，随后自动刷新生效。
-   - 也支持在浏览器 Console 中调用 `window.__pokecatchSync.syncWith((save) => { ... })` 做任意自定义修改后走 delta 同步。
-   - 点击面板中的 **导出 storage.json** 可一键导出给 Node 脚本使用。
+3. 打开 `https://pokecatch-online.app/` 并登录云存档，点击右下角 **⚡ Delta Sync** 按钮，面板提供 4 个功能页：
+   - **💰 金钱道具**：修改金钱，点击展开 **82 种道具列表**（含官方图标、中文名称、详细说明、背包现存数量，支持分类与搜索），点选道具后可设置数量并立即同步或加入待同步清单。
+   - **📖 宝可梦图鉴**：内置全 **649 只图鉴**（自动适配页面官方中文名，支持按地区 / 传说幻兽 / 未登录筛选与搜索），点击任意宝可梦可预览实时战斗属性，自定义 **等级（1~100）、异色、等阶（Rank 0~5）、地区、口味/性格** 并一键获得（同步点亮图鉴）。
+   - **🎒 仓库管理**：列出当前仓库 `mons` 中所有宝可梦，支持行内快捷改等级、`Lv.50` / `Lv.100` 一键满级、展开修改异色/等阶/口味，以及 **队伍批量改等级 / 全仓库批量改等级**。
+   - **⚙️ 工具**：支持**预览 Delta**、一键导出 `storage.json`（供 Node 使用）、以及 Console API `window.__pokecatchSync`。同步成功后自动写回三个 `localStorage` 键并启用防覆盖写保护，随后自动刷新生效。
 
 ---
 
