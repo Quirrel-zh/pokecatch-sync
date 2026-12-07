@@ -5,8 +5,8 @@ import * as esbuild from "esbuild";
 const BANNER = `// ==UserScript==
 // @name         Pokecatch Delta Cloud Sync
 // @namespace    https://github.com/Quirrel-zh/pokecatch-sync
-// @version      0.2.0
-// @description  通过 localStorage 修改 Pokecatch 存档并使用官方 fmt:2 + delta 协议同步到云端（含防覆盖写保护）
+// @version      0.3.0
+// @description  Pokecatch 存档修改与 delta 增量同步助手（金钱、完整道具列表、649 全图鉴获取与属性定制、仓库宝可梦等级/属性修改、防覆盖写保护）
 // @match        https://pokecatch-online.app/*
 // @run-at       document-idle
 // @grant        GM_registerMenuCommand
