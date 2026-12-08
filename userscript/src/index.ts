@@ -1507,6 +1507,10 @@ await __pokecatchSync.addMon({ id: 384, level: 100, shiny: true, rank: 5 })
 await __pokecatchSync.setMonLevel("uid", 100)
 await __pokecatchSync.syncWith((save) => { /* 任意自定义修改 */ })</pre>
       </div>
+      <div class="pcs-section">
+        <strong style="display:block;margin-bottom:4px;color:#ffd180;">免责声明（MIT License）</strong>
+        <div class="pcs-muted">本项目仅供个人学习与技术研究，严禁商业用途。使用前请先导出备份存档；对游戏存档损坏、数据丢失、联机受限或账号封禁等一切后果概不负责。</div>
+      </div>
     `;
 
     bodyEl.querySelector<HTMLInputElement>('[data-el="tool-auto-reload"]')?.addEventListener("change", (ev) => {
