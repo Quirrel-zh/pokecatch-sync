@@ -1,13 +1,15 @@
 // ==UserScript==
 // @name         Pokecatch Delta Cloud Sync
 // @namespace    https://github.com/Quirrel-zh/pokecatch-sync
-// @version      0.3.0
-// @description  Pokecatch 存档修改与 delta 增量同步助手（金钱、完整道具列表、649 全图鉴获取与属性定制、仓库宝可梦等级/属性修改、防覆盖写保护）
+// @version      0.3.1
+// @description  Pokecatch 存档修改与 delta 增量同步助手（仅供学习与技术研究，对游戏存档异常及账号封禁概不负责）
+// @license      MIT
 // @match        https://pokecatch-online.app/*
 // @run-at       document-idle
 // @grant        GM_registerMenuCommand
 // @grant        unsafeWindow
 // ==/UserScript==
+// 免责声明：本脚本仅供个人学习与协议研究，使用前请自行备份存档；因使用导致的存档损坏、数据丢失或账号限制/封禁等后果概不负责。
 
 "use strict";
 (() => {
@@ -2244,6 +2246,10 @@ await __pokecatchSync.addItems({ "rare-candy": 50 })
 await __pokecatchSync.addMon({ id: 384, level: 100, shiny: true, rank: 5 })
 await __pokecatchSync.setMonLevel("uid", 100)
 await __pokecatchSync.syncWith((save) => { /* 任意自定义修改 */ })</pre>
+      </div>
+      <div class="pcs-section">
+        <strong style="display:block;margin-bottom:4px;color:#ffd180;">免责声明（MIT License）</strong>
+        <div class="pcs-muted">本项目仅供个人学习与技术研究，严禁商业用途。使用前请先导出备份存档；对游戏存档损坏、数据丢失、联机受限或账号封禁等一切后果概不负责。</div>
       </div>
     `;
       bodyEl.querySelector('[data-el="tool-auto-reload"]')?.addEventListener("change", (ev) => {
