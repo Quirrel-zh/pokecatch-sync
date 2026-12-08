@@ -20,7 +20,7 @@ Pokecatch 存档裁剪、压缩打包（`fmt: 2`）与 `cloud_sync_p` 增量（`
 ## 方式一：油猴脚本（推荐，直接操作游戏页 `localStorage`）
 
 1. 在浏览器安装 Tampermonkey 插件。
-2. 新建脚本，将仓库中的 [userscript/pokecatch-sync.user.js](./userscript/pokecatch-sync.user.js) 全文粘贴保存（若修改了源码，先运行 `pnpm build:userscript` 重新生成）。
+2. [点击此处](https://github.com/Quirrel-zh/pokecatch-sync/raw/refs/heads/main/userscript/pokecatch-sync.user.js) 或新建脚本，将仓库中的 [userscript/pokecatch-sync.user.js](./userscript/pokecatch-sync.user.js) 全文粘贴保存（若修改了源码，先运行 `pnpm build:userscript` 重新生成）。
 3. 打开 `https://pokecatch-online.app/` 并登录云存档，点击右下角 **⚡ Delta Sync** 按钮，面板提供 4 个功能页：
    - **💰 金钱道具**：修改金钱，点击展开 **82 种道具列表**（含官方图标、中文名称、详细说明、背包现存数量，支持分类与搜索），点选道具后可设置数量并立即同步或加入待同步清单。
    - **📖 宝可梦图鉴**：内置全 **649 只图鉴**（自动适配页面官方中文名，支持按地区 / 传说幻兽 / 未登录筛选与搜索），点击任意宝可梦可预览实时战斗属性，自定义 **等级（1~100）、异色、等阶（Rank 0~5）、地区、口味/性格** 并一键获得（同步点亮图鉴）。
